@@ -1,80 +1,163 @@
-export interface TableConfig {
+export interface TableStyle {
+  style?: Partial<CSSStyleDeclaration>;
+  class?: string;
+  [key: string]: any;
+}
+
+export interface TableCellConfig {
   id: string;
-  type: "row" | "col";
-  span?: number;
-  dataType?: "head" | "text" | "html" | "custom";
+  type: "col";
+  dataType: "head" | "text" | "html" | "custom" | "nested";
   data?: string;
-  dataStyle?: {
-    [k: string]: any;
-  };
-  children?: TableConfig[];
+  span?: number;
+  dataStyle?: TableStyle;
+  children?: TableRowConfig[];
+  value?: any;
 }
 
-declare global {
-  interface Window {
-    GLOBAL_DATA: any;
-  }
+export interface TableRowConfig {
+  id: string;
+  type: "row";
+  children: (TableCellConfig | TableRowConfig)[];
+  dataStyle?: TableStyle;
 }
 
-export function pageRender(configs: TableConfig[]) {
+export type TableConfig = TableRowConfig | TableCellConfig;
+
+export interface TableData {
+  [key: string]: any;
+}
+
+export interface TableOptions {
+  data?: TableData;
+  printOptimized?: boolean;
+}
+
+export function pageRender(configs: TableConfig[], options: TableOptions = {}): string {
+  const { data = {}, printOptimized = false } = options;
   let result: string[] = [];
-  rowRender(configs, result);
+
+  if (printOptimized) {
+    result.push('<table class="print-optimized">');
+  } else {
+    result.push('<table>');
+  }
+
+  result.push('<tbody>');
+  renderTable(configs, result, data);
+  result.push('</tbody>');
+  result.push('</table>');
+
   return result.join("");
 }
 
-function rowRender(configs: TableConfig[], result: string[]) {
-  configs.forEach((cfg) => {
-    if (cfg.type === "row") {
-      result.push(`<tr id="${cfg.id}">`);
-      if (cfg.children) {
-        rowRender(cfg.children, result);
-      }
-      result.push("</tr>");
-    }
-    if (cfg.type === "col") {
-      result.push(colRender(cfg));
+function renderTable(configs: TableConfig[], result: string[], data: TableData): void {
+  configs.forEach(config => {
+    if (config.type === "row") {
+      renderRow(config, result, data);
+    } else if (config.type === "col") {
+      renderCell(config, result, data);
     }
   });
 }
 
-function colRender(config: TableConfig): string {
-  let colResult: string[] = [];
+function renderRow(row: TableRowConfig, result: string[], data: TableData): void {
+  let rowAttributes = `id="${row.id}"`;
+  if (row.dataStyle) {
+    rowAttributes += buildStyleAttributes(row.dataStyle);
+  }
 
-  const tag = config.dataType === "head" ? "th" : "td";
+  result.push(`<tr ${rowAttributes}>`);
 
-  let styleString = "";
-  if (config.dataStyle && config.dataStyle.style) {
-    const styles = Object.entries(config.dataStyle.style)
+  row.children.forEach(child => {
+    if (child.type === "col") {
+      renderCell(child, result, data);
+    } else if (child.type === "row") {
+      renderRow(child, result, data);
+    }
+  });
+
+  result.push('</tr>');
+}
+
+function renderCell(cell: TableCellConfig, result: string[], data: TableData): void {
+  const tag = cell.dataType === "head" ? "th" : "td";
+  let attributes = `id="${cell.id}"`;
+
+  if (cell.span) {
+    attributes += ` colspan="${cell.span}"`;
+  }
+
+  if (cell.dataStyle) {
+    attributes += buildStyleAttributes(cell.dataStyle);
+  }
+
+  let content = '';
+
+  switch (cell.dataType) {
+    case "custom":
+      content = data[cell.data!] || cell.value || '';
+      break;
+    case "nested":
+      if (cell.children) {
+        content = '<table class="nested-table"><tbody>';
+        const nestedResult: string[] = [];
+        renderTable(cell.children, nestedResult, data);
+        content += nestedResult.join('') + '</tbody></table>';
+      }
+      break;
+    case "html":
+      content = cell.data || '';
+      break;
+    default:
+      content = cell.data || cell.value || '';
+  }
+
+  result.push(`<${tag} ${attributes}>${content}</${tag}>`);
+}
+
+function buildStyleAttributes(styleConfig: TableStyle): string {
+  let attributes = '';
+
+  if (styleConfig.class) {
+    attributes += ` class="${styleConfig.class}"`;
+  }
+
+  if (styleConfig.style) {
+    const styles = Object.entries(styleConfig.style)
+      .filter(([_, value]) => value !== undefined && value !== null)
       .map(([key, value]) => `${key}: ${value};`)
-      .join(" ");
-    styleString = ` style="${styles}"`;
+      .join(' ');
+    if (styles) {
+      attributes += ` style="${styles}"`;
+    }
   }
 
-  // 针对type===custom特殊处理一下data
-  if (config.dataType === "custom" && !config.data) {
-    // console.error(new Error("配置文件出错，请核实！"));
-    let a: string[] = ['<table class="w-full border-none">', "<tbody>"];
-    rowRender(config.children!, a);
-    a.push("</tbody>");
-    a.push("</table>");
-    console.log("处理嵌套children了", a);
-    return `<td id="${config.id}" ${styleString}>${a.join("")}</td>`;
+  return attributes;
+}
+
+export function validateTableConfig(configs: TableConfig[]): boolean {
+  try {
+    configs.forEach(config => {
+      if (!config.id) throw new Error("Missing id in config");
+
+      if (config.type === "row") {
+        if (!config.children || config.children.length === 0) {
+          throw new Error(`Row ${config.id} has no children`);
+        }
+        validateTableConfig(config.children);
+      } else if (config.type === "col") {
+        if (config.dataType === "custom" && !config.data && !config.value) {
+          throw new Error(`Custom cell ${config.id} missing data key or value`);
+        }
+        if (config.dataType === "nested" && (!config.children || config.children.length === 0)) {
+          throw new Error(`Nested cell ${config.id} has no children`);
+        }
+      }
+    });
+    return true;
+  } catch (error) {
+    console.error("Table config validation failed:", error);
+    return false;
   }
-
-  let content =
-    config.dataType === "custom"
-      ? window.GLOBAL_DATA[config.data!]
-      : config.data || "";
-
-  if (config.span) {
-    colResult.push(
-      `<${tag} id="${config.id}" ${styleString} colspan="${config.span}">`
-    );
-  } else {
-    colResult.push(`<${tag} id="${config.id}" ${styleString}>`);
-  }
-  colResult.push(content);
-  colResult.push(`</${tag}>`);
-
-  return colResult.join("");
 }

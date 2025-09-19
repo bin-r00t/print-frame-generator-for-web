@@ -8,10 +8,10 @@
 
 <script setup lang="ts">
 import './table.normalize.css'
-import { pageRender, type TableConfig } from './tools';
+import { pageRender, type TableConfig, type TableData, validateTableConfig } from './tools';
 import { ref, unref, watchEffect } from 'vue';
 
-window.GLOBAL_DATA = {
+const tableData: TableData = {
     deptName: '投行总部·浙商证券',
     projName: '22宜兴城投非公开发行公司债202111',
     projDesc: 'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eius at asperiores fugit distinctio aliquid dignissimos voluptas culpa voluptatibus dolores, consectetur cupiditate inventore debitis minima?',
@@ -87,7 +87,7 @@ window.GLOBAL_DATA = {
             date: '2024-01-02 11:33:00'
         },
     ]
-}
+};
 
 const configs = ref<TableConfig[]>([
     {
@@ -103,10 +103,10 @@ const configs = ref<TableConfig[]>([
                 dataStyle: {
                     style: {
                         color: 'red',
-                        'text-align': 'center',
-                        'font-weight': 700 // TODO可优化
+                        textAlign: 'center',
+                        fontWeight: '700'
                     }
-                } // css 属性
+                }
             }
         ],
     },
@@ -131,6 +131,7 @@ const configs = ref<TableConfig[]>([
                 id: 'row002col003',
                 type: 'col',
                 dataType: 'head',
+                span: 2,
                 data: '部门',
             },
             {
@@ -157,7 +158,7 @@ const configs = ref<TableConfig[]>([
                 type: 'col',
                 dataType: 'text',
                 span: 6,
-                data: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nihil aperiam harum ut dolorum neque quis quos sit et velit! Consequuntur ipsa totam eligendi voluptatem amet laborum itaque, dolorum error eos incidunt magnam praesentium! Architecto voluptates saepe minus suscipit nam porro accusantium. Dolorum tempora voluptates velit porro maiores adipisci, eum cupiditate laborum quam! Porro cumque nesciunt, magnam tempore alias reprehenderit error voluptatem voluptas expedita inventore. Molestias illum repellat culpa nemo autem saepe, temporibus, nobis commodi distinctio dignissimos praesentium voluptatum nostrum non ab vitae mollitia tempore dicta inventore tempora corrupti nesciunt dolorem, eum illo sapiente! Accusamus laboriosam qui nihil molestiae nulla. Sequi fugiat id, saepe rerum, quidem tenetur totam impedit, nobis consectetur facere sint maxime neque. Dolore veritatis dicta perspiciatis asperiores ad amet, aperiam nulla iure consequuntur incidunt ex corrupti magnam qui debitis repellendus voluptas aut unde veniam saepe fuga nobis reiciendis natus. Ipsum fugit debitis eaque necessitatibus mollitia laborum nulla, accusantium laudantium iste a vero? Aperiam amet voluptas magni quis accusamus expedita. Non vero perspiciatis harum consectetur omnis eaque. Ea temporibus dolor quidem quod eligendi et aliquam voluptatum id fugit, repudiandae velit, amet iusto alias officiis, ut corrupti accusantium odit? Aperiam repellat cum error vero! Laborum pariatur in dolore saepe earum.'
+                data: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nihil aperiam harum ut dolorum neque quis quos sit et velit! Consequuntur ipsa totam eligendie earum.'
             }
         ]
     },
@@ -188,7 +189,7 @@ const configs = ref<TableConfig[]>([
                 id: 'row004col004',
                 type: 'col',
                 dataType: 'text',
-                span: 2,
+                span: 3,
                 data: '88334.00'
             },
         ]
@@ -203,32 +204,84 @@ const configs = ref<TableConfig[]>([
                 id: 'row005col003', type: 'col', dataType: 'head', data: '项目业务支出(元)'
             },
             {
-                id: 'row005col004', type: 'col', dataType: 'custom', dataStyle: {
+                id: 'row005col004', type: 'col',
+                dataType: 'nested',
+                span: 1,
+                dataStyle: {
                     style: {
                         padding: '0',
                         border: 'none'
                     }
-                }, children: [
+                },
+                children: [
                     {
-                        id: 'row0050', type: 'row', children: [
-                            { id: 'row005col001col001', type: 'col', dataType: 'head', data: '税金(元)' },
-                            { id: 'row005col001col002', type: 'col', dataType: 'custom', data: 'tax' }
-                        ],
-                    },
-                    {
-                        id: 'row0051', type: 'row', children: [
-                            { id: 'row005col001col001', type: 'col', dataType: 'head', data: '内核津贴(元)' },
-                            { id: 'row005col001col002', type: 'col', dataType: 'custom', data: 'kernel' }
+                        id: 'nested-row1',
+                        type: 'row',
+                        children: [
+                            { id: 'tax-label', type: 'col', dataType: 'head', data: '税金(元)' },
+                            { id: 'tax-value', type: 'col', dataType: 'custom', span: 1, data: 'tax' }
                         ]
                     },
+                    {
+                        id: 'nested-row2',
+                        type: 'row',
+                        children: [
+                            { id: 'kernel-label', type: 'col', dataType: 'head', data: '内核津贴(元)' },
+                            { id: 'kernel-value', type: 'col', dataType: 'custom', span: 1, data: 'kernel' }
+                        ]
+                    },
+
                 ]
             },
             {
-                id: 'row005col005', type: 'col', dataType: 'head', data: '项目业务支出(元)'
+                id: 'row005col005', type: 'col', dataType: 'head', data: '项目净收入(元)'
             },
             {
                 id: 'row005col006', type: 'col', dataType: 'text', data: '90842'
             },
+        ]
+    },
+    {
+        id: 'row006',
+        type: 'row',
+        children: [
+            {
+                id: 'row006col002',
+                type: 'col',
+                dataType: 'head',
+                data: '风险补偿金（元）'
+            },
+            {
+                id: 'row006col002',
+                type: 'col',
+                dataType: 'nested',
+                span: 6,
+                dataStyle: {
+                    style: {
+                        padding: '0',
+                        border: 'none'
+                    }
+                },
+                children: [
+                    {
+                        id: 'nested-row1',
+                        type: 'row',
+                        children: [
+                            { id: 'pure-value', type: 'col', dataType: 'text', span: 6, data: '1083044' },
+                        ]
+                    },
+                    {
+                        id: 'nested-row2',
+                        type: 'row',
+                        children: [
+                            { id: 'kernel-label', type: 'col', dataType: 'head', data: '本次可分配(元)' },
+                            { id: 'kernel-value', type: 'col', dataType: 'text', span: 2, data: '200000' },
+                            { id: 'save-label', type: 'col', dataType: 'head', data: '留存(元)' },
+                            { id: 'save-value', type: 'col', dataType: 'text', span: 2, data: '0' }
+                        ]
+                    }
+                ]
+            }
         ]
     },
     {
@@ -241,8 +294,8 @@ const configs = ref<TableConfig[]>([
                 dataType: 'text',
                 dataStyle: {
                     style: {
-                        'text-align': 'center',
-                        'font-weight': 'bold'
+                        textAlign: 'center',
+                        fontWeight: 'bold'
                     }
                 },
                 span: 7,
@@ -253,47 +306,56 @@ const configs = ref<TableConfig[]>([
 ])
 
 const result = ref<string>('')
+
 watchEffect(() => {
-    const _html = pageRender(unref(configs))
-    result.value = _html
+    if (validateTableConfig(unref(configs))) {
+        const _html = pageRender(unref(configs), {
+            data: tableData,
+            printOptimized: true
+        })
+        result.value = _html
+    } else {
+        result.value = '<div class="error">表格配置验证失败，请检查配置</div>'
+    }
 })
 </script>
 
 <style>
 @media print {
-  @page {
-    margin: 0;
-    size: landscape;
-  }
+    @page {
+        margin: 12pt;
+        size: landscape;
+    }
 
-  body {
-    margin: 0;
-    padding: 0;
-  }
+    body {
+        margin: 0;
+        padding: 0;
+    }
 
-  .config {
-    width: 100vw !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+    .config {
+        width: 100vw !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 
-  table {
-    width: 100vw !important;
-    max-width: none !important;
-    table-layout: fixed !important;
-    border-collapse: collapse !important;
-  }
+    table {
+        width: 100vw !important;
+        max-width: none !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
 
-  th, td {
-    page-break-inside: avoid !important;
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-    border: 1px solid #000 !important;
-  }
+    th,
+    td {
+        page-break-inside: avoid !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        border: 1px solid #000 !important;
+    }
 
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 }
 </style>

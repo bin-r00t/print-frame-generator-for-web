@@ -1,15 +1,24 @@
 table {
   border: 1px solid #ccc;
   border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
 }
 
 th,
 td {
   border: 1px solid #ccc;
+  padding: 12px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
+.nested-table th,
 th {
-  min-width: 200px;
+  min-width: 120px;
+  background-color: #f5f5f5;
+  font-weight: 600;
+  text-align: left;
 }
 
 tr {
@@ -19,6 +28,50 @@ tr {
 td {
   border-collapse: collapse;
   text-wrap: wrap;
-  padding: 12px;
   max-height: 200px;
+  /* vertical-align: top; */
+}
+
+.print-optimized {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.print-optimized th,
+.print-optimized td {
+  padding: 8px 10px;
+  border: 1px solid #000;
+}
+
+.print-optimized th {
+  background-color: #e0e0e0 !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.nested-table {
+  border: none !important;
+  margin: 0;
+  width: 100%;
+}
+
+.nested-table th,
+.nested-table td {
+  border: none !important;
+  /* padding: 4px 6px;
+  background-color: transparent !important; */
+}
+
+.nested-table td {
+  padding: 4px 6px;
+  background-color: transparent !important;
+}
+
+.error {
+  color: #d32f2f;
+  padding: 20px;
+  border: 1px solid #d32f2f;
+  background-color: #ffebee;
+  text-align: center;
 }
