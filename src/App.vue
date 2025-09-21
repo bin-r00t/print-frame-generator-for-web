@@ -5,7 +5,6 @@ import PreviewPanel from './components/RightPanel.vue';
 import { ref } from 'vue';
 
 const previewMode = ref(false);
-
 </script>
 
 <template>

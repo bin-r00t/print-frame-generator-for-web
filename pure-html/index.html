@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目奖金表</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <table>
+        <tbody>
+          <tr>
+            <!-- 项目名称，部门 -->
+            <th>项目名称</th>
+            <td colspan="3">22 国债 202211</td>
+            <th>部门</th>
+            <td colspan="3">投行 1 部</td>
+          </tr>
+          <tr>
+            <!-- 项目基本情况 -->
+            <th>项目基本情况</th>
+            <td colspan="7">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi,
+              earum.
+            </td>
+          </tr>
+          <tr>
+            <!-- 增值税税后收入、交叉销售收入 -->
+            <th>增值税税后收入</th>
+            <td colspan="3">9999.00</td>
+            <th>交叉销售收入</th>
+            <td colspan="3">23932.12</td>
+          </tr>
+          <tr>
+            <!-- 项目业务收入、项目业务支出 -->
+            <th rowspan="2">项目业务收入</th>
+            <td rowspan="2" colspan="2">123000.33</td>
+            <th rowspan="2">项目业务支出</th>
+            <td rowspan="2" colspan="2" style="padding: 0px">
+              <table id="nested-table__001" style="border: none">
+                <tbody>
+                  <tr>
+                    <th>税金</th>
+                    <td>12343</td>
+                  </tr>
+                  <tr>
+                    <th>内核津贴</th>
+                    <td>234.3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+            <th rowspan="2">
+                项目进收入
+            </th>
+            <td rowspan="2" colspan="2">2342.23</td>
+          </tr>
+          <tr>
+            <!-- This row will be automatically filled by the rowspan from 项目业务支出 -->
+             <!-- <th rowspan="2">
+                基础奖
+             </th>
+             <td>90909.99</td> -->
+          </tr>
+          <tr>
+            <th rowspan="2">基础奖</th>
+            <td colspan="7" style="padding: 0;">
+                <table id="nested-table__002" style="width: 100%;">
+                    <tbody>
+                        <tr>
+                            <td colspan="10">234234.33</td>
+                        </tr>
+                        <tr>
+                            <th colspan="2">协同支持</th>
+                            <td colspan="6">332.31</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+          </tr>
+          <tr>
+            风险补偿金 本次可分配、留存
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

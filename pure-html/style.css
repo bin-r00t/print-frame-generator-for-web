@@ -1,0 +1,36 @@
+.container {
+  padding: 12pt;
+  background: #ccc2;
+}
+
+table {
+  border: 1px solid #ccc;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 12px;
+}
+
+border-none {
+  border: none;
+}
+
+table[id*="nested-table__"],
+table[id*="nested-table__"] th,
+table[id*="nested-table__"] td {
+  border: none;
+}
+
+table[id*="nested-table__"] tr:not(:last-child) {
+  border-bottom: 1px solid #ccc;
+}
+
+table[id*="nested-table__"] th:not(:last-child) {
+  border-right: 1px solid #ccc;
+}
+table[id*="nested-table__"] td:not(:first-child) {
+  border-left: 1px solid #ccc;
+}
