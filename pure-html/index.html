@@ -15,14 +15,26 @@
     </style>
   </head>
   <body>
-    <div class="no-print" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
-      <button onclick="window.print()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+    <div
+      class="no-print"
+      style="position: fixed; top: 10px; right: 10px; z-index: 1000"
+    >
+      <button
+        onclick="window.print()"
+        style="
+          padding: 10px 20px;
+          background: #007bff;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+        "
+      >
         打印表格
       </button>
     </div>
     <div class="container">
       <table>
-        </colgroup>
         <tbody>
           <tr>
             <!-- 项目名称，部门 -->
@@ -52,7 +64,7 @@
             <td rowspan="2" colspan="2">123000.33</td>
             <th rowspan="2">项目业务支出</th>
             <td rowspan="2" colspan="2" style="padding: 0px">
-              <table id="nested-table__001" style="border: none">
+              <table id="nested-table__001" style="width: 100%; border: none">
                 <tbody>
                   <tr>
                     <th>税金</th>
@@ -148,17 +160,17 @@
                     <td style="border: none"></td> -->
                   </tr>
                   <tr>
-                    <th style="width: 96px;">本次可分配（元）</th>
-                    <td colspan="3" style="min-width: 32px;">332.31</td>
-                    <th style="width: 96px;">留存（元）</th>
-                    <td colspan="3" style="min-width: 32px;">332.33</td>
+                    <th style="width: 96px">本次可分配（元）</th>
+                    <td colspan="3" style="min-width: 32px">332.31</td>
+                    <th style="width: 96px">留存（元）</th>
+                    <td colspan="3" style="min-width: 32px">332.33</td>
                     <!-- <td colspan="3" style="min-width: 32px; max-width: 80px;">332.33</td> -->
                   </tr>
                 </tbody>
               </table>
             </td>
           </tr>
-           <tr></tr>
+          <tr></tr>
           <tr>
             <th rowspan="2">后督奖（元）</th>
             <td colspan="7" style="padding: 0">
@@ -168,16 +180,16 @@
                     <td colspan="8">234234.33</td>
                   </tr>
                   <tr>
-                    <th style="width: 96px;">留存（元）</th>
-                    <td colspan="3"style="min-width: 32px">332.31</td>
-                    <th style="width: 96px;">督导期（元）</th>
-                    <td colspan="3" style="min-width: 32px;">3</td>
+                    <th style="width: 96px">留存（元）</th>
+                    <td colspan="3" style="min-width: 32px">332.31</td>
+                    <th style="width: 96px">督导期（元）</th>
+                    <td colspan="3" style="min-width: 32px">3</td>
                   </tr>
                 </tbody>
               </table>
             </td>
           </tr>
-            <tr></tr>
+          <tr></tr>
           <tr>
             <th rowspan="2">资本部绩效奖（元）</th>
             <td colspan="7" style="padding: 0">
@@ -187,16 +199,16 @@
                     <td colspan="8">234234.33</td>
                   </tr>
                   <tr>
-                    <th style="width: 96px;">本次可分配金额（元）</th>
-                    <td colspan="3"style="min-width: 32px">332.31</td>
-                    <th style="width: 96px;">剩余可分配金额（元）</th>
-                    <td colspan="3" style="min-width: 32px;">3</td>
+                    <th style="width: 96px">本次可分配金额（元）</th>
+                    <td colspan="3" style="min-width: 32px">332.31</td>
+                    <th style="width: 96px">剩余可分配金额（元）</th>
+                    <td colspan="3" style="min-width: 32px">3</td>
                   </tr>
                 </tbody>
               </table>
             </td>
           </tr>
-           <tr></tr>
+          <tr></tr>
           <tr>
             <th rowspan="2">资本部忠诚奖（元）</th>
             <td colspan="7" style="padding: 0">
@@ -206,12 +218,12 @@
                     <td colspan="8">234234.33</td>
                   </tr>
                   <tr>
-                    <th style="width: 96px;">第一次分配金额（元）</th>
-                    <td colspan="3"style="min-width: 32px">332.31</td>
-                    <th style="width: 96px;">第二次分配（元）</th>
-                    <td colspan="3" style="min-width: 32px;">3</td>
-                    <th style="width: 96px;">第三次分配（元）</th>
-                    <td colspan="3"style="min-width: 32px">332.31</td> 
+                    <th style="width: 96px">第一次分配金额（元）</th>
+                    <td colspan="3" style="min-width: 32px">332.31</td>
+                    <th style="width: 96px">第二次分配（元）</th>
+                    <td colspan="3" style="min-width: 32px">3</td>
+                    <th style="width: 96px">第三次分配（元）</th>
+                    <td colspan="3" style="min-width: 32px">332.31</td>
                   </tr>
                 </tbody>
               </table>
@@ -224,27 +236,29 @@
               <table id="nested-table__002" style="width: 100%">
                 <tbody>
                   <tr>
-                    <th style="width: 96px;" colspan="4">本次可分配金额合计（元）</th>
+                    <th style="width: 96px" colspan="4">
+                      本次可分配金额合计（元）
+                    </th>
                     <td>234234.33</td>
                   </tr>
                   <tr>
-                    <th colspan="4" style="width: 96px;">留存金额合计（元）</th>
-                    <td style="padding: 0px;">
-                      <table id="nested-table__0020" style="width: 100%;">
+                    <th colspan="4" style="width: 96px">留存金额合计（元）</th>
+                    <td style="padding: 0px">
+                      <table id="nested-table__0020" style="width: 100%">
                         <tbody>
                           <tr>
                             <th>第二年（元）</th>
                             <td>12343.33</td>
                           </tr>
-                            <tr>
+                          <tr>
                             <th>第二年（元）</th>
                             <td>12343.33</td>
                           </tr>
-                            <tr>
+                          <tr>
                             <th>第二年（元）</th>
                             <td>12343.33</td>
                           </tr>
-                            <tr>
+                          <tr>
                             <th>第二年（元）</th>
                             <td>12343.33</td>
                           </tr>
