@@ -4,6 +4,7 @@
 }
 
 table {
+  font-size: 0.8em;
   border: 1px solid #ccc;
   border-collapse: collapse;
 }
@@ -12,6 +13,8 @@ th,
 td {
   border: 1px solid #ccc;
   padding: 12px;
+  white-space: wrap;
+  overflow-wrap: break-word;
 }
 
 border-none {
@@ -33,4 +36,7 @@ table[id*="nested-table__"] th:not(:last-child) {
 }
 table[id*="nested-table__"] td:not(:first-child) {
   border-left: 1px solid #ccc;
+}
+table[id*="nested-table__"] td:not(:last-of-type) {
+  border-right: 1px solid #ccc;
 }
