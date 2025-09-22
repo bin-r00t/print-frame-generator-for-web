@@ -1,6 +1,5 @@
 .container {
   padding: 12pt;
-  background: #ccc2;
 }
 
 table {
@@ -39,4 +38,99 @@ table[id*="nested-table__"] td:not(:first-child) {
 }
 table[id*="nested-table__"] td:not(:last-of-type) {
   border-right: 1px solid #ccc;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0.5cm;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    font-size: 10pt;
+    line-height: 1.2;
+  }
+
+  .container {
+    padding: 0;
+    background: white;
+    width: 100%;
+    max-width: none;
+  }
+
+  table {
+    width: 100% !important;
+    font-size: 9pt;
+    border: 1px solid #000;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+  }
+
+  th,
+  td {
+    border: 1px solid #000;
+    padding: 4px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 9pt;
+  }
+
+  th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 
+  table[id*="nested-table__"],
+  table[id*="nested-table__"] th,
+  table[id*="nested-table__"] td {
+    border: 1px solid #000 !important;
+  } */
+
+  table[id*="nested-table__"] tr:not(:last-child) {
+    border-bottom: 1px solid #000 !important;
+  }
+
+  table[id*="nested-table__"] th:not(:last-child),
+  table[id*="nested-table__"] td:not(:last-of-type) {
+    border-right: 1px solid #000 !important;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure proper text rendering for print */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+
+  /* Optimize nested tables for print */
+  table[id*="nested-table__"] {
+    font-size: 8pt;
+  }
+
+  table[id*="nested-table__"] th,
+  table[id*="nested-table__"] td {
+    padding: 2px 4px;
+  }
+
+  /* Prevent page breaks inside important table sections */
+  tr:has(th[colspan]),
+  tr:has(td[colspan]) {
+    page-break-inside: avoid;
+  }
 }
